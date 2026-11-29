@@ -1,5 +1,8 @@
 # Third-party notices
 
+Third-party code is kept with the task module that uses it. The four task
+entry points and artifact scope are summarized in [`tasks/README.md`](tasks/README.md).
+
 - **SAM 2 code and model interface:** parts of `infrared_model/` derive from Meta's
   SAM 2 source. SAM 2 is distributed under Apache License 2.0. See the
   [official SAM 2 repository and license](https://github.com/facebookresearch/sam2).

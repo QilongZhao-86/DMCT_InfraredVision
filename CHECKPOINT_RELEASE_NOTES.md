@@ -2,6 +2,15 @@
 
 The GitHub Release provides 39 Ours checkpoint files across eight packages, with a per-file SHA-256 manifest and available run metadata. Dataset images and masks are obtained separately from their providers.
 
+## Coverage across the four tasks
+
+| Task | Repository artifacts | Release checkpoints |
+|:--|:--|:--|
+| Infrared image enhancement | DEAL-PAMI code, configuration templates, and launchers: [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/). | None in this Release. Required pretrained and trained weights must be supplied separately. |
+| Depth estimation | Qualitative task examples and task index only; no standalone source package is included. | None in this Release. |
+| Small-target detection | Root source, fixed split manifests, final paper metrics, and per-run records. | Detector weights are included in the Release packages listed below. |
+| Semantic segmentation | FMB paper metrics and task index; no standalone segmentation source package is included. | FMB weights and available run records are included below. |
+
 ## Small-target detection
 
 The packages cover NUDT-SIRST, IRSTD-1K, and IRSTDID-SKY. They include the candidate runs, completed archived runs, SKY internal-validation snapshots, and weights retained under their original paper-related filenames. The per-file manifest lists each checkpoint's dataset, run, size, SHA-256, and recorded evaluation.

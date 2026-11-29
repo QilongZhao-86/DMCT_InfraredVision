@@ -1,20 +1,24 @@
-# Datasets and split protocol
+# Datasets and split protocol by task
 
-Dataset images and masks are not included. Obtain NUDT-SIRST, IRSTD-1K, and
-IRSTDID-SKY from their official providers and follow each provider's terms.
-`DATA_ROOT` must contain the canonical dataset directories with `images/` and
-`masks/` subdirectories. For NUDT-SIRST and IRSTD-1K, it must also contain the
-provider's official ID lists at `set_configs/<canonical-name>/train.txt` and
-`test.txt`. SKY's upstream lists are included in
-`reproducibility/IRSTDID-SKY/`. Training and validation ID lists are supplied
-under `reproducibility/`.
+Dataset pixels, labels, and masks are not bundled in this repository. Obtain
+each dataset from its official provider and follow the provider's terms.
+
+| Task | Dataset setup in this repository |
+|:--|:--|
+| Infrared image enhancement | DEAL-PAMI config templates use relative example locations under `tasks/infrared_image_enhancement/DEAL_PAMI/data/` (including HM-TIR and M3FD-style directories). Edit `configs/sr.yaml` and `configs/sr_test.yaml` for the paired reference/degraded images available to you. |
+| Depth estimation | Dataset and split metadata are not part of this code release; follow the dataset protocol specified by the paper and provider. |
+| Small-target detection | `DATA_ROOT` must contain canonical dataset directories with `images/` and `masks/`. NUDT-SIRST and IRSTD-1K also use provider lists at `set_configs/<dataset>/train.txt` and `test.txt`. SKY's upstream lists are included under `reproducibility/IRSTDID-SKY/`. |
+| Semantic segmentation | The paper reports FMB results. FMB image data and a segmentation split manifest are not bundled here. Follow the dataset provider's protocol when supplying the data. |
+
+## Small-target detection splits
 
 The included SKY protocol uses the upstream 402-ID training list and 98-ID
 official test list. A seed-2727 holdout reserves 60 IDs from the official
 training list for internal validation, leaving 342 training IDs. The official
-test IDs must only be used for one final evaluation after checkpoint selection.
+test IDs are reserved for final evaluation after checkpoint selection.
 
 NUDT-SIRST and IRSTD-1K include the fixed archived train/validation IDs. Their
 official test ID lists are supplied with the respective dataset packages.
-Always evaluate a checkpoint against its matching dataset list and training
-protocol; do not tune with test-set metrics.
+Evaluate each checkpoint against its matching dataset list and protocol; do
+not tune with test-set metrics. See [`reproducibility/README.md`](reproducibility/README.md)
+for the scope of the included split manifests.

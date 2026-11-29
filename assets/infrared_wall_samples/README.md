@@ -7,3 +7,5 @@
 - `fmb_01.png`–`fmb_04.png`：图 7（FMB 红外语义分割场景）。
 
 右侧的深度估计、检测和分割结果分别使用 `../task_examples/depth.png`、`../task_examples/detection.png` 和 `../task_examples/segmentation.png`。PNG 是 README 展示用的静态渲染图，SVG 保留为可编辑布局源文件。
+
+任务页面：[`增强`](../../tasks/infrared_image_enhancement/) · [`深度估计`](../../tasks/depth_estimation/) · [`小目标检测`](../../tasks/small_target_detection/) · [`语义分割`](../../tasks/semantic_segmentation/)。

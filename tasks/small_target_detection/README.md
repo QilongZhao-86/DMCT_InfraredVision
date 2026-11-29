@@ -10,3 +10,5 @@ The implementation is maintained in the repository root. Main entry points and c
 - [`reproducibility/`](../../reproducibility/)
 
 The root [`README.md`](../../README.md) documents the paper-aligned settings, data layout, and commands.
+
+Checkpoint inventory and evaluation records: [`MODEL_CHECKPOINTS.md`](../../MODEL_CHECKPOINTS.md) and [`CHECKPOINT_RELEASE_NOTES.md`](../../CHECKPOINT_RELEASE_NOTES.md). Dataset split manifests: [`reproducibility/`](../../reproducibility/).

@@ -43,7 +43,7 @@ The paper evaluates four infrared perception tasks. Their code and result record
 | Task | Module | Contents |
 |:--|:--|:--|
 | Infrared image enhancement | [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/) | DEAL-PAMI source, configs, and launch/evaluation scripts; datasets and model weights are supplied separately. |
-| Depth estimation | [`tasks/depth_estimation/`](tasks/depth_estimation/) | Paper results and archived checkpoint records; a standalone depth source module is not included in this checkout. |
+| Depth estimation | [`tasks/depth_estimation/`](tasks/depth_estimation/) | Paper overview and qualitative example; no standalone source, weights, or task-specific split records are packaged here. |
 | Small-target detection | [`tasks/small_target_detection/`](tasks/small_target_detection/) | Training implementation, dataset handling, and reproducibility files in the root source tree. |
 | Semantic segmentation | [`tasks/semantic_segmentation/`](tasks/semantic_segmentation/) | FMB paper results and archived checkpoint records; a standalone segmentation source module is not included in this checkout. |
 
@@ -109,11 +109,13 @@ The detector's lower and upper bilevel parameter groups use Adam; the upper grou
 
 The launch scripts expose implementation-specific options such as noise-generator scaling and checkpoint save cadence as explicit overrides.
 
-This repository provides the small-target detection implementation. The linked [weights Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/ours-checkpoints-2026-11-12) contains 39 Ours checkpoint files across detector and FMB segmentation experiments, with SHA-256 manifests and run records. Dataset images and masks are obtained separately from their providers.
+This repository provides the small-target detection implementation. The linked [weights Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/latest) contains 39 Ours checkpoint files across detector and FMB segmentation experiments, with SHA-256 manifests and run records. Dataset images and masks are obtained separately from their providers.
 
 ## 🧰 Contents
 
-- Model and training code: `infrared_model/`, `training/`, `dataset/`, `train_final.py`, and `training.py`.
+- Four task pages and artifact map: [`tasks/`](tasks/).
+- Model and training code for small-target detection: `infrared_model/`, `training/`, `dataset/`, `train_final.py`, and `training.py`.
+- Infrared image-enhancement code: [`tasks/infrared_image_enhancement/DEAL_PAMI/`](tasks/infrared_image_enhancement/DEAL_PAMI/).
 - Paper-aligned dataset defaults: `dataset/experiment_defaults.py`.
 - Per-run config, split, and source-hash capture: `training/run_metadata.py`.
 - Portable Linux launch examples: `scripts/`.
@@ -125,7 +127,7 @@ This repository provides the small-target detection implementation. The linked [
 
 ## ⚙️ Setup
 
-Use Linux with a CUDA-capable PyTorch installation. `environment.yml` records the environment used for archived runs; it is not a cross-platform lockfile. See [`ENVIRONMENT.md`](ENVIRONMENT.md) for setup details.
+For small-target detection, use Linux with a CUDA-capable PyTorch installation. `environment.yml` records the detector environment used for archived runs; it is not a cross-platform lockfile. DEAL-PAMI has its own dependencies and no lockfile. See [`ENVIRONMENT.md`](ENVIRONMENT.md) for the per-task environment scope.
 
 Download the SAM 2.0 Hiera Tiny pretrained checkpoint from the official SAM 2 release and place it at:
 
@@ -133,7 +135,7 @@ Download the SAM 2.0 Hiera Tiny pretrained checkpoint from the official SAM 2 re
 infrared_model/sam2_ckpt/sam2_hiera_tiny.pt
 ```
 
-## 🗂️ Dataset layout
+## 🗂️ Small-target dataset layout
 
 Set `DATA_ROOT` to the dataset package root. It must contain each canonical dataset directory with `images/` and `masks/`, plus the provider's `set_configs/<dataset>/train.txt` and `test.txt` lists for NUDT-SIRST and IRSTD-1K. SKY's canonical lists are supplied in `reproducibility/IRSTDID-SKY/`. Fixed train/validation ID files are supplied in `reproducibility/<dataset>/`. Obtain image and mask data from official providers and follow their terms. See [`DATASETS.md`](DATASETS.md).
 
