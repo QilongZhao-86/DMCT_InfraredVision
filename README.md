@@ -36,6 +36,19 @@ The paper evaluates the framework on **infrared image enhancement, depth estimat
 </p>
 <p align="center"><sub>Task-responsive data generation · formation-guided representation · thermal-aware transfer</sub></p>
 
+## 🧩 Task implementations
+
+The paper evaluates four infrared perception tasks. Their code and result records are organized as parallel modules where available.
+
+| Task | Module | Contents |
+|:--|:--|:--|
+| Infrared image enhancement | [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/) | DEAL-PAMI source, configs, and launch/evaluation scripts; datasets and model weights are supplied separately. |
+| Depth estimation | [`tasks/depth_estimation/`](tasks/depth_estimation/) | Paper results and archived checkpoint records; a standalone depth source module is not included in this checkout. |
+| Small-target detection | [`tasks/small_target_detection/`](tasks/small_target_detection/) | Training implementation, dataset handling, and reproducibility files in the root source tree. |
+| Semantic segmentation | [`tasks/semantic_segmentation/`](tasks/semantic_segmentation/) | FMB paper results and archived checkpoint records; a standalone segmentation source module is not included in this checkout. |
+
+See [`tasks/README.md`](tasks/README.md) for the task map and module conventions.
+
 ## 📊 Final results
 
 Table IV reports the final Ours results for infrared small-target detection. Run-level checkpoint evaluations and file hashes are catalogued separately in [`MODEL_CHECKPOINTS.md`](MODEL_CHECKPOINTS.md) and the linked weights Release.

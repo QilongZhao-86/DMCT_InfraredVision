@@ -1,0 +1,21 @@
+# Local datasets, weights, and experiment outputs
+data/
+models/
+output*/
+outputs/
+resultes/
+results/
+logs/
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.safetensors
+*.npz
+
+# Runtime files
+__pycache__/
+*.py[cod]
+.cache/
+.DS_Store
+Thumbs.db

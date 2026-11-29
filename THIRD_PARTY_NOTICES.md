@@ -6,6 +6,12 @@
 - **BasicSR:** the vendored `BasicSR/` source is covered by the upstream Apache
   License 2.0. Its license text is preserved as
   `THIRD_PARTY_LICENSES/BasicSR_LICENSE.txt`.
+- **DEAL-PAMI task module:** `tasks/infrared_image_enhancement/DEAL_PAMI/basicsr/`
+  and `diffusers_adapter/` contain vendored BasicSR and Hugging Face Diffusers
+  source under Apache License 2.0. The Apache license text is preserved in
+  `THIRD_PARTY_LICENSES/Apache-2.0.txt`. Upstream projects:
+  [BasicSR](https://github.com/XPixelGroup/BasicSR) and
+  [Diffusers](https://github.com/huggingface/diffusers).
 - **PyTorch, torchvision, and Python packages:** these are dependencies, not
   bundled copies of their distribution packages. Their respective licenses
   continue to apply.

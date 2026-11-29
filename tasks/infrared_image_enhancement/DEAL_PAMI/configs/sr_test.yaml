@@ -1,0 +1,7 @@
+sf: 4
+
+validation:
+  lr_path: data/M3FD_480/test/Lr
+  io_backend:
+    type: disk
+# Supply the trained checkpoint with --pretrained_path when running evaluation.
