@@ -16,8 +16,8 @@ The repository groups the paper's infrared perception tasks as four peer modules
 | Task | Source and artifact scope |
 |:--|:--|
 | Infrared image enhancement | DEAL-PAMI source, configs, launchers, and two task checkpoints are under `infrared_image_enhancement/`; datasets are external. |
-| Depth estimation | MonoTher-Depth code, configs, and MS2 list files are under `depth_estimation/code/`; two local checkpoints are recorded in `depth_estimation/CHECKPOINTS.md`. |
-| Small-target detection | Source, dependencies, and fixed manifests are under `small_target_detection/code/`; detector checkpoints and run records are in the Release. |
-| Semantic segmentation | FMB Earth-Adapter task source, configs, launch/evaluation tools, and GPL-3.0 notice are under `semantic_segmentation/code/`; dataset files remain external and checkpoints are in the Release. |
+| Depth estimation | MonoTher-Depth code, configs, and MS2 list files are under `depth_estimation/`; two local checkpoints are recorded in `depth_estimation/CHECKPOINTS.md`. |
+| Small-target detection | Source, dependencies, and fixed manifests are under `small_target_detection/`; detector checkpoints and run records are in the Release. |
+| Semantic segmentation | FMB Earth-Adapter task source, configs, launch/evaluation tools, and GPL-3.0 notice are under `semantic_segmentation/`; dataset files remain external and checkpoints are in the Release. |
 
 Each task folder keeps its code, configs, and task notes together. Large datasets, generated outputs, and model files stay out of ordinary Git history; checkpoint manifests identify local files and Release assets.

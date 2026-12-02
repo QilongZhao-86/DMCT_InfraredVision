@@ -1,6 +1,6 @@
 # Depth estimation
 
-This folder contains the MonoTher-Depth thermal-depth implementation used for this task. Source, configs, training/evaluation entry points, DINOv2 code, and MS2 list files are in [`code/`](code/). Dataset pixels and model weights are not committed into the source tree.
+This folder contains the MonoTher-Depth thermal-depth implementation used for this task. Source, configs, training/evaluation entry points, DINOv2 code, and MS2 list files are organized directly in this folder. Dataset pixels and model weights are not committed into the source tree.
 
 ## Checkpoints found locally
 
@@ -8,6 +8,6 @@ Two `best.pt` files were found on the attached F: drive and verified by SHA-256.
 
 ## Setup and data
 
-The original environment is [`code/environment.yml`](code/environment.yml); its machine-specific Conda prefix has been removed. Dataset roots and pretrained model locations must be set for the machine running the code. The original task instructions and MS2/Vivid references are retained in [`code/README.md`](code/README.md).
+The environment file is [`environment.yml`](environment.yml); its machine-specific Conda prefix has been removed. Dataset roots and pretrained model locations must be set for the machine running the code. The source project's instructions and MS2/Vivid references are retained in [`SOURCE_README.md`](SOURCE_README.md).
 
 The folder preserves upstream MonoTher-Depth and DINOv2 components. Check [`THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md) and the copied licenses before redistribution or commercial use.

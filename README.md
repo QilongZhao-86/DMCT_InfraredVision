@@ -114,12 +114,12 @@ This repository provides the small-target detection implementation. The linked [
 ## 🧰 Contents
 
 - Four task pages and artifact map: [`tasks/`](tasks/).
-- Small-target detection code, including trainer, NG/bilevel modules, SAM 2 adapter, dataset helpers, and run metadata: [`tasks/small_target_detection/code/`](tasks/small_target_detection/code/).
+- Small-target detection code, including trainer, NG/bilevel modules, SAM 2 adapter, dataset helpers, and run metadata: [`tasks/small_target_detection/`](tasks/small_target_detection/).
 - Infrared image-enhancement code: [`tasks/infrared_image_enhancement/DEAL_PAMI/`](tasks/infrared_image_enhancement/DEAL_PAMI/).
-- Paper-aligned dataset defaults: [`tasks/small_target_detection/code/dataset/experiment_defaults.py`](tasks/small_target_detection/code/dataset/experiment_defaults.py).
-- Per-run config, split, and source-hash capture: [`tasks/small_target_detection/code/training/run_metadata.py`](tasks/small_target_detection/code/training/run_metadata.py).
-- Portable Linux launch examples: [`tasks/small_target_detection/code/scripts/`](tasks/small_target_detection/code/scripts/).
-- Fixed train/validation IDs and official IRSTDID-SKY test IDs: [`tasks/small_target_detection/code/reproducibility/`](tasks/small_target_detection/code/reproducibility/).
+- Paper-aligned dataset defaults: [`tasks/small_target_detection/dataset/experiment_defaults.py`](tasks/small_target_detection/dataset/experiment_defaults.py).
+- Per-run config, split, and source-hash capture: [`tasks/small_target_detection/training/run_metadata.py`](tasks/small_target_detection/training/run_metadata.py).
+- Portable Linux launch examples: [`tasks/small_target_detection/scripts/`](tasks/small_target_detection/scripts/).
+- Fixed train/validation IDs and official IRSTDID-SKY test IDs: [`tasks/small_target_detection/reproducibility/`](tasks/small_target_detection/reproducibility/).
 - Checkpoint inventory and hashes: `MODEL_CHECKPOINTS.md`, `CHECKPOINT_SHA256SUMS.txt`.
 - Dataset and environment guidance: [`DATASETS.md`](DATASETS.md), [`ENVIRONMENT.md`](ENVIRONMENT.md).
 - Citation metadata: `CITATION.cff`.
@@ -132,12 +132,12 @@ Each task folder contains its source/configuration and a task-specific README. U
 Download the SAM 2.0 Hiera Tiny pretrained checkpoint from the official SAM 2 release and place it at:
 
 ```text
-tasks/small_target_detection/code/infrared_model/sam2_ckpt/sam2_hiera_tiny.pt
+tasks/small_target_detection/infrared_model/sam2_ckpt/sam2_hiera_tiny.pt
 ```
 
 ## 🗂️ Small-target dataset layout
 
-Set `DATA_ROOT` to the dataset package root. It must contain each canonical dataset directory with `images/` and `masks/`, plus the provider's `set_configs/<dataset>/train.txt` and `test.txt` lists for NUDT-SIRST and IRSTD-1K. SKY's canonical lists are supplied in `tasks/small_target_detection/code/reproducibility/IRSTDID-SKY/`. Fixed train/validation ID files are supplied in `tasks/small_target_detection/code/reproducibility/<dataset>/`. Obtain image and mask data from official providers and follow their terms. See [`DATASETS.md`](DATASETS.md).
+Set `DATA_ROOT` to the dataset package root. It must contain each canonical dataset directory with `images/` and `masks/`, plus the provider's `set_configs/<dataset>/train.txt` and `test.txt` lists for NUDT-SIRST and IRSTD-1K. SKY's canonical lists are supplied in `tasks/small_target_detection/reproducibility/IRSTDID-SKY/`. Fixed train/validation ID files are supplied in `tasks/small_target_detection/reproducibility/<dataset>/`. Obtain image and mask data from official providers and follow their terms. See [`DATASETS.md`](DATASETS.md).
 
 ## 🚀 Training
 
@@ -147,36 +147,36 @@ The launch scripts take paths from environment variables and contain no machine-
 
 ```bash
 DATA_ROOT=/datasets/IRSTD \
-SPLIT_DIR=tasks/small_target_detection/code/reproducibility/NUDT-SIRST \
+SPLIT_DIR=tasks/small_target_detection/reproducibility/NUDT-SIRST \
 DATASET=NUDT-SIRST \
 BATCH_SIZE=12 IMAGE_SIZE=256 EPOCHS=300 LR=0.01 SEED=2727 \
 SAVE_DIR=outputs/nudt-ours \
-bash tasks/small_target_detection/code/scripts/train_ours.sh
+bash tasks/small_target_detection/scripts/train_ours.sh
 ```
 
 **IRSTD-1K**
 
 ```bash
 DATA_ROOT=/datasets/IRSTD \
-SPLIT_DIR=tasks/small_target_detection/code/reproducibility/IRSTD-1K \
+SPLIT_DIR=tasks/small_target_detection/reproducibility/IRSTD-1K \
 DATASET=IRSTD-1K \
 BATCH_SIZE=8 IMAGE_SIZE=512 EPOCHS=300 LR=0.01 SEED=2727 \
 SAVE_DIR=outputs/irstd1k-ours \
-bash tasks/small_target_detection/code/scripts/train_ours.sh
+bash tasks/small_target_detection/scripts/train_ours.sh
 ```
 
 **IRSTDID-SKY**
 
 ```bash
 DATA_ROOT=/datasets/IRSTD \
-SPLIT_DIR=tasks/small_target_detection/code/reproducibility/IRSTDID-SKY \
+SPLIT_DIR=tasks/small_target_detection/reproducibility/IRSTDID-SKY \
 DATASET=IRSTDID-SKY \
 BATCH_SIZE=8 IMAGE_SIZE=512 EPOCHS=300 LR=0.01 SEED=2727 \
 SAVE_DIR=outputs/sky-ours \
-bash tasks/small_target_detection/code/scripts/train_ours.sh
+bash tasks/small_target_detection/scripts/train_ours.sh
 ```
 
-The learned-NG training script starts NG and bilevel optimization at epoch 25 and retains the original loss, alpha schedule, and update equations. The documented Ours entrypoint is `tasks/small_target_detection/code/train_final.py` with `tasks/small_target_detection/code/scripts/train_ours.sh`; the plain-detector comparison uses `tasks/small_target_detection/code/training.py` with `tasks/small_target_detection/code/scripts/train_baseline.sh`. Launch scripts provide portable examples for adapting these runs to a scheduler.
+The learned-NG training script starts NG and bilevel optimization at epoch 25 and retains the original loss, alpha schedule, and update equations. The documented Ours entrypoint is `tasks/small_target_detection/train_final.py` with `tasks/small_target_detection/scripts/train_ours.sh`; the plain-detector comparison uses `tasks/small_target_detection/training.py` with `tasks/small_target_detection/scripts/train_baseline.sh`. Launch scripts provide portable examples for adapting these runs to a scheduler.
 
 Each training run writes `run_config.json`, `source_sha256.txt`, and exact copies of its train/validation ID lists under `SAVE_DIR`. Reusing a populated run directory for a new run is rejected; use a new `SAVE_DIR` (or `--resume` for a recorded Ours run). The official test list is read only to check split disjointness; its images and masks are not loaded during training or checkpoint selection.
 
@@ -188,9 +188,9 @@ Select a checkpoint using the fixed internal-validation split, then lock it befo
 DATA_ROOT=/datasets/IRSTD \
 DATASET=IRSTDID-SKY IMAGE_SIZE=512 BATCH_SIZE=8 SEED=2727 \
 WEIGHTS=/path/to/sky_ours_checkpoint.pth \
-TEST_LIST=tasks/small_target_detection/code/reproducibility/IRSTDID-SKY/official_test_ids.txt \
+TEST_LIST=tasks/small_target_detection/reproducibility/IRSTDID-SKY/official_test_ids.txt \
 RESULTS_DIR=outputs/sky-ours-test \
-bash tasks/small_target_detection/code/scripts/evaluate_checkpoint.sh
+bash tasks/small_target_detection/scripts/evaluate_checkpoint.sh
 ```
 
 The evaluator writes a timestamped `evaluation_config_*.json`, a source-hash manifest, and a copy of the exact test ID list under `RESULTS_DIR`. It also records the evaluated checkpoint's SHA-256.
