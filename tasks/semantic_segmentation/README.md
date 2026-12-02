@@ -1,5 +1,5 @@
 # Semantic segmentation
 
-This task page records the FMB semantic-segmentation component. The paper metrics and available FMB checkpoints are documented in [`MODEL_CHECKPOINTS.md`](../../MODEL_CHECKPOINTS.md); the linked Release contains the segmentation weights and run records. A standalone segmentation source module, FMB images, and split manifests are not included in this checkout.
+This folder contains the FMB infrared semantic-segmentation implementation files recovered from the project source. Earth-Adapter extensions, FMB configs, and training/evaluation utilities are in [`code/`](code/). The copied upstream GPL-3.0 license is [`code/LICENSE.txt`](code/LICENSE.txt). FMB images and split manifests are not included; available checkpoints and recorded metrics are listed in [`MODEL_CHECKPOINTS.md`](../../MODEL_CHECKPOINTS.md) and the GitHub Release.
 
-The task's qualitative examples are listed in [`assets/task_examples/README.md`](../../assets/task_examples/README.md). The other task modules are indexed in [`tasks/README.md`](../README.md).
+The main config is [`code/configs/SS/dinov2/earth_adapter/ir_config.py`](code/configs/SS/dinov2/earth_adapter/ir_config.py). Dataset root, pretrained DINOv2 weights, and output directory must be configured for the local machine; see [`code/README.md`](code/README.md) for dependencies and launch instructions.

@@ -6,10 +6,10 @@ The GitHub Release provides 39 Ours checkpoint files across eight packages, with
 
 | Task | Repository artifacts | Release checkpoints |
 |:--|:--|:--|
-| Infrared image enhancement | DEAL-PAMI code, configuration templates, and launchers: [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/). | None in this Release. Required pretrained and trained weights must be supplied separately. |
-| Depth estimation | Qualitative task examples and task index only; no standalone source package is included. | None in this Release. |
-| Small-target detection | Root source, fixed split manifests, final paper metrics, and per-run records. | Detector weights are included in the Release packages listed below. |
-| Semantic segmentation | FMB paper metrics and task index; no standalone segmentation source package is included. | FMB weights and available run records are included below. |
+| Infrared image enhancement | DEAL-PAMI source/configs and two task checkpoints are in [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/). | Checkpoint files are indexed in the task manifest; pretrained foundation weights and datasets are separate. |
+| Depth estimation | MonoTher-Depth source/configs are in [`tasks/depth_estimation/`](tasks/depth_estimation/). | The public Release has no depth weights; two local files are inventoried in the depth task manifest. |
+| Small-target detection | Detector source, fixed splits, paper metrics, and run records are in [`tasks/small_target_detection/`](tasks/small_target_detection/). | Detector weights are included in the Release packages listed below. |
+| Semantic segmentation | FMB Earth-Adapter source/configs and task docs are in [`tasks/semantic_segmentation/`](tasks/semantic_segmentation/). | FMB weights and available run records are included below. |
 
 ## Small-target detection
 

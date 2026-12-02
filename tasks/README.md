@@ -1,6 +1,6 @@
 # Task modules
 
-The repository groups the paper's infrared perception tasks as peer modules. Existing root-level implementations stay where they are; task-specific projects live under this directory.
+The repository groups the paper's infrared perception tasks as four peer modules. Task-specific source, configs, and artifact notes live inside their respective folders; shared project documentation and figures remain at the repository root.
 
 ## Task pages
 
@@ -15,9 +15,9 @@ The repository groups the paper's infrared perception tasks as peer modules. Exi
 
 | Task | Source and artifact scope |
 |:--|:--|
-| Infrared image enhancement | DEAL-PAMI code and launchers are included; datasets and model weights are supplied separately. |
-| Depth estimation | Qualitative examples are included; standalone source, data, and checkpoints are not in this checkout. |
-| Small-target detection | Source, dataset adapters, fixed split manifests, run records, and detector checkpoints are available across the repository and Release. |
-| Semantic segmentation | FMB results and checkpoints are available; dataset, split manifests, and standalone source are not in this checkout. |
+| Infrared image enhancement | DEAL-PAMI source, configs, launchers, and two task checkpoints are under `infrared_image_enhancement/`; datasets are external. |
+| Depth estimation | MonoTher-Depth code, configs, and MS2 list files are under `depth_estimation/code/`; two local checkpoints are recorded in `depth_estimation/CHECKPOINTS.md`. |
+| Small-target detection | Source, dependencies, and fixed manifests are under `small_target_detection/code/`; detector checkpoints and run records are in the Release. |
+| Semantic segmentation | FMB Earth-Adapter task source, configs, launch/evaluation tools, and GPL-3.0 notice are under `semantic_segmentation/code/`; dataset files remain external and checkpoints are in the Release. |
 
-Each task page links to its code or result records. Keep large datasets, generated outputs, and model files out of Git unless a Release explicitly packages them.
+Each task folder keeps its code, configs, and task notes together. Large datasets, generated outputs, and model files stay out of ordinary Git history; checkpoint manifests identify local files and Release assets.

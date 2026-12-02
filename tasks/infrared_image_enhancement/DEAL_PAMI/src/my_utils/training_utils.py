@@ -59,8 +59,8 @@ def parse_args_paired_training(input_args=None):
 
     # details about the model architecture
     parser.add_argument("--sd_path",default="data/sd-turbo")
-    #parser.add_argument("--pretrained_path", type=str, default="/data/liuzhu/panjibao/S3Diff/pretrained/s3diff/s3diff.pkl",)
-    #parser.add_argument("--pretrained_path", type=str, default="/data/liuzhu/panjibao/S3Diff/pretrained/s3diff/s3diff.pkl",)
+    #parser.add_argument("--pretrained_path", type=str, default="./pretrained/s3diff/s3diff.pkl",)
+    #parser.add_argument("--pretrained_path", type=str, default="./pretrained/s3diff/s3diff.pkl",)
     parser.add_argument("--pretrained_path", type=str, default=None,)
     
     parser.add_argument("--de_net_path", default="data/de_net.pth")

@@ -3,6 +3,10 @@ dataset/NUDT-SIRST/
 dataset/IRSTD-1K/
 dataset/IRSTDID-SKY/
 dataset/NUDT-sea/
+tasks/small_target_detection/code/dataset/NUDT-SIRST/
+tasks/small_target_detection/code/dataset/IRSTD-1K/
+tasks/small_target_detection/code/dataset/IRSTDID-SKY/
+tasks/small_target_detection/code/dataset/NUDT-sea/
 data/**
 logs/**
 *_logs/**
@@ -43,7 +47,7 @@ Thumbs.db
 
 # Local release output
 release-assets/
-BasicSR/tests/data/
+tasks/small_target_detection/code/BasicSR/tests/data/
 *.log
 *.out
 *.err

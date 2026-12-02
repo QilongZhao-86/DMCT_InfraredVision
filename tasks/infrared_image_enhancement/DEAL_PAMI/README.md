@@ -17,11 +17,11 @@ The archive did not include a dependency lockfile or a complete public dataset p
 
 ## Data and weights
 
-Dataset images, generated degraded images, and pretrained/trained weights are not stored in this Git module. Place the files on local or server storage and provide their locations through the command-line options or configuration. Do not commit private datasets or large model files.
+Dataset images, generated degraded images, and pretrained foundation weights are not stored in this Git module. Two task checkpoints are included in the task checkpoint folder and indexed in [`CHECKPOINTS.md`](CHECKPOINTS.md). Place dataset and pretrained files on local storage and provide paths through command-line options or configuration. Do not add private datasets or other large model files.
 
 Training uses `configs/sr.yaml`. Update its `train`, `validation`, and `test` path fields to match the paired low-quality and reference image directories. Model paths are supplied with `--sd_path`, `--de_net_path`, and `--pretrained_path` where applicable. For inference, provide the input directory, output directory, SD-Turbo model, and the S3Diff/HiLo checkpoints explicitly.
 
-The included launch scripts are examples, not claims that any particular local paths, datasets, or checkpoints are present. Set `DEAL_*` environment variables in your shell for your own environment, then inspect the expanded command before starting a long run.
+The included launch scripts are examples. Set `DEAL_*` environment variables for your environment, then inspect the expanded command before starting a long run.
 
 ## Entry points
 

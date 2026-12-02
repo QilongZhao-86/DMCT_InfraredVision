@@ -1,0 +1,1 @@
+nohup env CUDA_VISIBLE_DEVICES=1 python train_ir.py > ir_final_new_hlup_ng_ours.log 2>&1 &

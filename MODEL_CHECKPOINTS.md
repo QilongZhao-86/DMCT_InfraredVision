@@ -6,10 +6,10 @@ The [checkpoint Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/re
 
 | Task | Source in this repository | Checkpoints in the linked Release |
 |:--|:--|:--|
-| Infrared image enhancement | DEAL-PAMI source, configs, and scripts are in [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/). | No enhancement checkpoint is listed in the 39-file Release; provide pretrained and trained weights separately. |
-| Depth estimation | The task's qualitative sample is used in the paper overview assets; no standalone depth source module is included. | No depth checkpoint is listed in the Release. |
-| Small-target detection | Source is in the root implementation and indexed through [`tasks/small_target_detection/`](tasks/small_target_detection/). | Detector checkpoints and run metadata are included; see the section below and the SHA-256 manifest. |
-| Semantic segmentation | FMB paper results and task page are included; no standalone segmentation source module is included. | FMB checkpoints and available run metadata are included; see the section below and the SHA-256 manifest. |
+| Infrared image enhancement | DEAL-PAMI source/configs are in [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/). | The two task checkpoints are tracked in the repository via Git LFS (not in the 39-file Ours Release) and listed in [`DEAL_PAMI/CHECKPOINTS.md`](tasks/infrared_image_enhancement/DEAL_PAMI/CHECKPOINTS.md). |
+| Depth estimation | MonoTher-Depth source/configs are in [`tasks/depth_estimation/`](tasks/depth_estimation/). | No depth checkpoint is in the public Release. Two local `best.pt` files were found on F: and are listed in [`CHECKPOINTS.md`](tasks/depth_estimation/CHECKPOINTS.md). |
+| Small-target detection | Task-local source mirror, fixed split manifests, final paper metrics, and run records are in [`tasks/small_target_detection/`](tasks/small_target_detection/); no detector source is kept at the repository root. | Detector checkpoints and run metadata are included; see the section below and the SHA-256 manifest. |
+| Semantic segmentation | FMB Earth-Adapter source/configs are in [`tasks/semantic_segmentation/`](tasks/semantic_segmentation/). | FMB checkpoints and available run records are included below and in the Release. |
 
 ## Small-target detection
 
