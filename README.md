@@ -5,200 +5,121 @@
 **Zhu Liu · Qilong Zhao · Zhirui Fang · Benzhuang Zhang · Jinyuan Liu · Risheng Liu**
 
 [![Paper](https://img.shields.io/badge/Journal-IEEE%20TPAMI-2563EB?style=for-the-badge)](#citation)
-[![Task](https://img.shields.io/badge/Domain-Infrared%20Vision-0891B2?style=for-the-badge)](#method-overview)
-[![Code](https://img.shields.io/badge/Code-PyTorch-EE4C2C?style=for-the-badge)](#training)
-[![Reproducibility](https://img.shields.io/badge/Artifacts-Reproducibility-7C3AED?style=for-the-badge)](#checkpoints)
+[![Tasks](https://img.shields.io/badge/Tasks-4-0891B2?style=for-the-badge)](#task-modules)
+[![Framework](https://img.shields.io/badge/Framework-PyTorch-EE4C2C?style=for-the-badge)](#method-overview)
+[![Artifacts](https://img.shields.io/badge/Artifacts-Code%20%26%20Checkpoints-7C3AED?style=for-the-badge)](#checkpoints-and-releases)
 
 **A data-model collaborative framework for robust infrared visual perception.**
 
-[Method](#method-overview) · [Results](#final-results) · [Installation](#setup) · [Training](#training) · [Citation](#citation)
+[Method](#method-overview) · [Tasks](#task-modules) · [Results](#reported-results) · [Setup](#setup) · [Checkpoints](#checkpoints-and-releases) · [Citation](#citation)
 
 </div>
 
-## ✨ Method overview
+## Method overview
 
-Infrared perception must handle imaging variations such as low contrast, blur, sensor and optical noise, and changes in resolution. The paper couples training-data construction with model transfer through four components:
+Infrared perception must handle low contrast, blur, sensor and optical noise, and changes in resolution. DMCT couples training-data construction with model transfer through four components:
 
 - **Task-responsive data generation** learns weights over plausible infrared imaging variations to construct informative observations.
 - **Formation-guided representation** derives complementary structure-dominant and response-detail cues from thermal images.
-- **Thermal-aware model transfer** uses those cues to condition lightweight adapters while keeping the foundation-model backbone frozen.
+- **Thermal-aware model transfer** uses these cues to condition lightweight adapters while keeping the foundation-model backbone frozen.
 - **Single-loop collaborative optimization** updates data generation and model transfer together without repeated inner-loop convergence.
 
-The paper evaluates the framework on **infrared image enhancement, depth estimation, small-target detection, and semantic segmentation**.
+The framework is evaluated on four peer tasks: infrared image enhancement, thermal depth estimation, small-target detection, and semantic segmentation.
 
 <p align="center">
-  <img src="assets/infrared_data_wall.png" alt="A wall of real infrared dataset scenes flowing through DMCT to depth estimation, small-target detection, and semantic segmentation outputs" width="100%">
+  <img src="assets/infrared_data_wall.png" alt="Infrared scenes and DMCT results for enhancement, depth estimation, small-target detection, and semantic segmentation" width="100%">
 </p>
-<p align="center"><sub>Real infrared scenes · DMCT · depth estimation · small-target detection · semantic segmentation</sub></p>
+<p align="center"><sub>Infrared inputs · DMCT · enhancement · depth estimation · detection · segmentation</sub></p>
 
 <p align="center">
   <img src="assets/framework_overview.png" alt="Overview of the data-model collaborative transfer framework" width="96%">
 </p>
 <p align="center"><sub>Task-responsive data generation · formation-guided representation · thermal-aware transfer</sub></p>
 
-## 🧩 Task implementations
+## Task modules
 
-The paper evaluates four infrared perception tasks. Their code and result records are organized as parallel modules where available.
+Each task has its own source folder, documentation, and artifact notes. Dataset images and masks are obtained from their providers unless noted otherwise.
 
-| Task | Module | Contents |
+| Task | Implementation | Included materials | Task page |
+|:--|:--|:--|:--|
+| **Infrared image enhancement** | DEAL-PAMI | Training, inference, and evaluation code; configs; two task checkpoints tracked with Git LFS. | [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/) |
+| **Thermal depth estimation** | MonoTher-Depth | Model and training/evaluation code; configs; MS2 split lists; checkpoint restoration utility. | [`tasks/depth_estimation/`](tasks/depth_estimation/) |
+| **Small-target detection** | DMCT detector | Detector, NG/bilevel modules, dataset adapters, scripts, fixed split manifests, and run metadata. | [`tasks/small_target_detection/`](tasks/small_target_detection/) |
+| **Semantic segmentation** | FMB Earth-Adapter | Adapter implementation, configs, training/evaluation utilities, and checkpoint records. | [`tasks/semantic_segmentation/`](tasks/semantic_segmentation/) |
+
+See [`tasks/README.md`](tasks/README.md) for the repository map and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for bundled dependencies and their licenses.
+
+## Reported results
+
+The task results below are summarized from the final paper. Each task uses its own evaluation protocol and metrics.
+
+### Infrared image enhancement
+
+| Evaluation | LPIPS ↓ | MUSIQ ↑ | CL-IQA ↑ | MANIQA ↑ | FID ↓ |
+|:--|--:|--:|--:|--:|--:|
+| Stripe removal, moderate | **0.1238** | **49.66** | **0.2491** | **0.2657** | **43.01** |
+| Stripe removal, severe | **0.2020** | **49.46** | **0.2512** | **0.2745** | **70.81** |
+| Super-resolution, ×2 | **0.1957** | **49.59** | **0.2735** | **0.2911** | **66.61** |
+| Super-resolution, ×4 | **0.2111** | **49.90** | **0.2877** | **0.3008** | **71.97** |
+
+### Thermal depth estimation
+
+MS2 thermal-depth results under motion blur:
+
+| δ < 1.25 ↑ | δ < 1.25² ↑ | δ < 1.25³ ↑ | Abs Rel ↓ | RMSE ↓ | Log10 ↓ | RMSE log ↓ | SILog ↓ | Sq Rel ↓ |
+|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| **0.8849** | **0.9937** | **0.9997** | **0.1117** | **3.6234** | **0.0469** | **0.1384** | **12.3091** | **0.4776** |
+
+### Small-target detection
+
+| Dataset | mIoU | F1 | Pd | Fa (×10⁻⁶) |
+|:--|--:|--:|--:|--:|
+| NUDT-SIRST | **95.26** | 97.57 | 99.26 | 0.64 |
+| IRSTD-1K | **66.40** | 79.81 | 92.26 | 20.19 |
+| IRSTDID-SKY | **72.65** | 84.16 | 98.72 | 0.79 |
+| Overall | **78.10** | 87.18 | 96.75 | 7.43 |
+
+<p align="center"><img src="assets/results_overview.svg" alt="Reported results for small-target detection and FMB semantic segmentation" width="100%"></p>
+
+### Semantic segmentation
+
+| FMB evaluation setting | mIoU (%) |
+|:--|--:|
+| ×2 scaling factor | **52.03** |
+| ×4 scaling factor | **51.13** |
+| Moderate stripe noise | **50.93** |
+| Severe stripe noise | **50.56** |
+
+## Checkpoints and releases
+
+Checkpoint distribution is organized by task. One public GitHub Release currently groups the small-target and FMB segmentation archives; enhancement checkpoints are in the repository through Git LFS, while the depth checkpoints are listed in the task inventory and are not Release assets.
+
+| Task | Public checkpoint location | Inventory / integrity information |
 |:--|:--|:--|
-| Infrared image enhancement | [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/) | DEAL-PAMI source, configs, launch/evaluation scripts, and two task checkpoints. |
-| Depth estimation | [`tasks/depth_estimation/`](tasks/depth_estimation/) | MonoTher-Depth source, configs, MS2 split lists, and a manifest for two local checkpoints. |
-| Small-target detection | [`tasks/small_target_detection/`](tasks/small_target_detection/) | Detector source, dataset adapters, fixed splits, and run records are kept inside this task folder. |
-| Semantic segmentation | [`tasks/semantic_segmentation/`](tasks/semantic_segmentation/) | FMB Earth-Adapter implementation files, configs, launch/evaluation tools, and checkpoint records. |
+| **Infrared image enhancement** | Two `.pth` task checkpoints in [`tasks/infrared_image_enhancement/DEAL_PAMI/checkpoints/`](tasks/infrared_image_enhancement/DEAL_PAMI/checkpoints/) via Git LFS. | [`DEAL_PAMI/CHECKPOINTS.md`](tasks/infrared_image_enhancement/DEAL_PAMI/CHECKPOINTS.md) lists file sizes and SHA-256 values. |
+| **Thermal depth estimation** | Two checkpoints are published in the [Thermal Depth Estimation Checkpoints Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/depth-estimation-checkpoints-2026-12-02), as four verified parts. | [`tasks/depth_estimation/release_support/`](tasks/depth_estimation/release_support/) includes the restore script, part manifest, original-file SHA-256 values, and attribution notes. |
+| **Small-target detection** | Five task archives are in the [Ours Checkpoints and Run Records Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/ours-checkpoints-2026-11-12). | The Release includes a per-file manifest and run records; package links are listed in [`CHECKPOINT_RELEASE_NOTES.md`](CHECKPOINT_RELEASE_NOTES.md). |
+| **Semantic segmentation** | Three FMB archives are in the [Ours Checkpoints and Run Records Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/ours-checkpoints-2026-11-12). | Package links and recorded evaluations are listed in [`CHECKPOINT_RELEASE_NOTES.md`](CHECKPOINT_RELEASE_NOTES.md) and [`MODEL_CHECKPOINTS.md`](MODEL_CHECKPOINTS.md). |
 
-See [`tasks/README.md`](tasks/README.md) for the task map and module conventions.
+The Ours Release manifest contains 39 checkpoint files across eight packages (five detection and three segmentation packages). The separate depth Release contains two model files, distributed as four parts. See [`MODEL_CHECKPOINTS.md`](MODEL_CHECKPOINTS.md) for task-level records and [`CHECKPOINT_SHA256SUMS.txt`](CHECKPOINT_SHA256SUMS.txt) for the repository's standalone checksum list.
 
-## 📊 Final results
+## Setup
 
-Table IV reports the final Ours results for infrared small-target detection. Run-level checkpoint evaluations and file hashes are catalogued separately in [`MODEL_CHECKPOINTS.md`](MODEL_CHECKPOINTS.md) and the linked weights Release.
+The task folders contain their own environment files, configuration templates, and usage notes. Start with the matching task page and set dataset, pretrained-weight, and output paths for the machine running the code. Dataset images and foundation-model weights are not bundled unless explicitly listed in the checkpoint table.
 
-<p align="center">
-  <img src="assets/results_overview.svg" alt="Final mIoU results for small-target detection and FMB segmentation" width="100%">
-</p>
+| Task | Start here |
+|:--|:--|
+| Infrared image enhancement | [`tasks/infrared_image_enhancement/README.md`](tasks/infrared_image_enhancement/README.md) |
+| Thermal depth estimation | [`tasks/depth_estimation/README.md`](tasks/depth_estimation/README.md) |
+| Small-target detection | [`tasks/small_target_detection/README.md`](tasks/small_target_detection/README.md) |
+| Semantic segmentation | [`tasks/semantic_segmentation/README.md`](tasks/semantic_segmentation/README.md) |
 
-<table align="center">
-  <thead>
-    <tr>
-      <th align="center">NUDT-SIRST</th>
-      <th align="center">IRSTD-1K</th>
-      <th align="center">IRSTDID-SKY</th>
-      <th align="center">Overall</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center"><strong>95.26</strong> mIoU<br>F1 97.57 · Pd 99.26<br>Fa 0.64 ×10⁻⁶</td>
-      <td align="center"><strong>66.40</strong> mIoU<br>F1 79.81 · Pd 92.26<br>Fa 20.19 ×10⁻⁶</td>
-      <td align="center"><strong>72.65</strong> mIoU<br>F1 84.16 · Pd 98.72<br>Fa 0.79 ×10⁻⁶</td>
-      <td align="center"><strong>78.10</strong> mIoU<br>F1 87.18 · Pd 96.75<br>Fa 7.43 ×10⁻⁶</td>
-    </tr>
-  </tbody>
-</table>
+Shared environment and dataset guidance: [`ENVIRONMENT.md`](ENVIRONMENT.md) · [`DATASETS.md`](DATASETS.md).
 
-> The linked weights Release contains the archived Ours checkpoints, per-file SHA-256 values, and available run metadata. [`MODEL_CHECKPOINTS.md`](MODEL_CHECKPOINTS.md) summarizes the recorded checkpoint evaluations.
-
-See [`CHECKPOINT_RELEASE_NOTES.md`](CHECKPOINT_RELEASE_NOTES.md) for the archive contents and per-dataset summary.
-
-### Infrared semantic segmentation on FMB
-
-The final FMB segmentation method uses DINOv2 with AdamW at an initial learning rate of `1e-4`. The adapter follows transformer blocks, and frequency decomposition is applied in feature space. Table V evaluates ×2 and ×4 resolution degradation; Table VI evaluates moderate and severe stripe noise. The paper reports the mIoU values below.
-
-| FMB evaluation setting | Method | mIoU (%) |
-|:--|:--:|--:|
-| ×2 scaling factor | **Ours** | **52.03** |
-| ×4 scaling factor | **Ours** | **51.13** |
-| Moderate stripe noise | **Ours** | **50.93** |
-| Severe stripe noise | **Ours** | **50.56** |
-
-The linked weights Release includes FMB segmentation checkpoints and their available run records. The table below lists the final paper results; recorded checkpoint evaluations are summarized in [`MODEL_CHECKPOINTS.md`](MODEL_CHECKPOINTS.md).
-
-## 🧪 Small-target detection configuration
-
-The final small-target detection configuration uses the following shared settings.
-
-| Dataset | Input resolution | Training | Optimizer | Initial learning rate |
-|:--|:--:|:--:|:--:|--:|
-| NUDT-SIRST | 256 × 256 | 300 epochs | Adam | 0.01 |
-| IRSTD-1K | 512 × 512 | 300 epochs | Adam | 0.01 |
-| IRSTDID-SKY | 512 × 512 | 300 epochs | Adam | 0.01 |
-
-The paper specifies resolution, epochs, optimizer, and initial learning rate. The launch scripts use batch sizes of 12 for NUDT-SIRST and 8 for IRSTD-1K and IRSTDID-SKY, with seed 2727 and the included fixed split manifests.
-
-The detector's lower and upper bilevel parameter groups use Adam; the upper group retains the trainer's half-rate setting. The noise generator uses SGD. NG and bilevel optimization begin at epoch 25, with the original losses, alpha schedule, and update equations. The Release manifest lists each archived run and its recorded configuration.
-
-The launch scripts expose implementation-specific options such as noise-generator scaling and checkpoint save cadence as explicit overrides.
-
-This repository provides the small-target detection implementation. The linked [weights Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/latest) contains 39 Ours checkpoint files across detector and FMB segmentation experiments, with SHA-256 manifests and run records. Dataset images and masks are obtained separately from their providers.
-
-## 🧰 Contents
-
-- Four task pages and artifact map: [`tasks/`](tasks/).
-- Small-target detection code, including trainer, NG/bilevel modules, SAM 2 adapter, dataset helpers, and run metadata: [`tasks/small_target_detection/`](tasks/small_target_detection/).
-- Infrared image-enhancement code: [`tasks/infrared_image_enhancement/DEAL_PAMI/`](tasks/infrared_image_enhancement/DEAL_PAMI/).
-- Paper-aligned dataset defaults: [`tasks/small_target_detection/dataset/experiment_defaults.py`](tasks/small_target_detection/dataset/experiment_defaults.py).
-- Per-run config, split, and source-hash capture: [`tasks/small_target_detection/training/run_metadata.py`](tasks/small_target_detection/training/run_metadata.py).
-- Portable Linux launch examples: [`tasks/small_target_detection/scripts/`](tasks/small_target_detection/scripts/).
-- Fixed train/validation IDs and official IRSTDID-SKY test IDs: [`tasks/small_target_detection/reproducibility/`](tasks/small_target_detection/reproducibility/).
-- Checkpoint inventory and hashes: `MODEL_CHECKPOINTS.md`, `CHECKPOINT_SHA256SUMS.txt`.
-- Dataset and environment guidance: [`DATASETS.md`](DATASETS.md), [`ENVIRONMENT.md`](ENVIRONMENT.md).
-- Citation metadata: `CITATION.cff`.
-- Third-party notices: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
-
-## ⚙️ Setup
-
-Each task folder contains its source/configuration and a task-specific README. Use the matching environment notes; the YAML files are starting points and may require dependency resolution for your CUDA/PyTorch version. See [`ENVIRONMENT.md`](ENVIRONMENT.md) for details.
-
-Download the SAM 2.0 Hiera Tiny pretrained checkpoint from the official SAM 2 release and place it at:
-
-```text
-tasks/small_target_detection/infrared_model/sam2_ckpt/sam2_hiera_tiny.pt
-```
-
-## 🗂️ Small-target dataset layout
-
-Set `DATA_ROOT` to the dataset package root. It must contain each canonical dataset directory with `images/` and `masks/`, plus the provider's `set_configs/<dataset>/train.txt` and `test.txt` lists for NUDT-SIRST and IRSTD-1K. SKY's canonical lists are supplied in `tasks/small_target_detection/reproducibility/IRSTDID-SKY/`. Fixed train/validation ID files are supplied in `tasks/small_target_detection/reproducibility/<dataset>/`. Obtain image and mask data from official providers and follow their terms. See [`DATASETS.md`](DATASETS.md).
-
-## 🚀 Training
-
-The launch scripts take paths from environment variables and contain no machine-specific server paths. They choose resolution and batch defaults from the dataset name, and accept explicit overrides. The examples use the paper-reported resolution, epoch count, detector optimizer, and initial learning rate.
-
-**NUDT-SIRST**
-
-```bash
-DATA_ROOT=/datasets/IRSTD \
-SPLIT_DIR=tasks/small_target_detection/reproducibility/NUDT-SIRST \
-DATASET=NUDT-SIRST \
-BATCH_SIZE=12 IMAGE_SIZE=256 EPOCHS=300 LR=0.01 SEED=2727 \
-SAVE_DIR=outputs/nudt-ours \
-bash tasks/small_target_detection/scripts/train_ours.sh
-```
-
-**IRSTD-1K**
-
-```bash
-DATA_ROOT=/datasets/IRSTD \
-SPLIT_DIR=tasks/small_target_detection/reproducibility/IRSTD-1K \
-DATASET=IRSTD-1K \
-BATCH_SIZE=8 IMAGE_SIZE=512 EPOCHS=300 LR=0.01 SEED=2727 \
-SAVE_DIR=outputs/irstd1k-ours \
-bash tasks/small_target_detection/scripts/train_ours.sh
-```
-
-**IRSTDID-SKY**
-
-```bash
-DATA_ROOT=/datasets/IRSTD \
-SPLIT_DIR=tasks/small_target_detection/reproducibility/IRSTDID-SKY \
-DATASET=IRSTDID-SKY \
-BATCH_SIZE=8 IMAGE_SIZE=512 EPOCHS=300 LR=0.01 SEED=2727 \
-SAVE_DIR=outputs/sky-ours \
-bash tasks/small_target_detection/scripts/train_ours.sh
-```
-
-The learned-NG training script starts NG and bilevel optimization at epoch 25 and retains the original loss, alpha schedule, and update equations. The documented Ours entrypoint is `tasks/small_target_detection/train_final.py` with `tasks/small_target_detection/scripts/train_ours.sh`; the plain-detector comparison uses `tasks/small_target_detection/training.py` with `tasks/small_target_detection/scripts/train_baseline.sh`. Launch scripts provide portable examples for adapting these runs to a scheduler.
-
-Each training run writes `run_config.json`, `source_sha256.txt`, and exact copies of its train/validation ID lists under `SAVE_DIR`. Reusing a populated run directory for a new run is rejected; use a new `SAVE_DIR` (or `--resume` for a recorded Ours run). The official test list is read only to check split disjointness; its images and masks are not loaded during training or checkpoint selection.
-
-## 🔬 Evaluation
-
-Select a checkpoint using the fixed internal-validation split, then lock it before evaluating on its matching official test list. Do not use official-test results for checkpoint or hyperparameter selection.
-
-```bash
-DATA_ROOT=/datasets/IRSTD \
-DATASET=IRSTDID-SKY IMAGE_SIZE=512 BATCH_SIZE=8 SEED=2727 \
-WEIGHTS=/path/to/sky_ours_checkpoint.pth \
-TEST_LIST=tasks/small_target_detection/reproducibility/IRSTDID-SKY/official_test_ids.txt \
-RESULTS_DIR=outputs/sky-ours-test \
-bash tasks/small_target_detection/scripts/evaluate_checkpoint.sh
-```
-
-The evaluator writes a timestamped `evaluation_config_*.json`, a source-hash manifest, and a copy of the exact test ID list under `RESULTS_DIR`. It also records the evaluated checkpoint's SHA-256.
-
-## 📚 Citation
+## Citation
 
 Zhu Liu, Qilong Zhao, Zhirui Fang, Benzhuang Zhang, Jinyuan Liu, and Risheng Liu, “Bridging the Thermal Gap: Data-Model Collaborative Transfer for Infrared Perception,” *IEEE Transactions on Pattern Analysis and Machine Intelligence*.
 
-## 📄 License and third-party code
+## License and third-party code
 
-Third-party notices are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and the task-specific license files for third-party terms.

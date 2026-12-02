@@ -1,30 +1,29 @@
-# Ours checkpoint archive
+# Checkpoint releases
 
-The GitHub Release provides 39 Ours checkpoint files across eight packages, with a per-file SHA-256 manifest and available run metadata. Dataset images and masks are obtained separately from their providers.
+The repository provides checkpoint releases alongside the four task modules. The [Ours Checkpoints and Run Records Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/ours-checkpoints-2026-11-12) contains 39 detection and segmentation checkpoints in eight packages. The separate [Thermal Depth Estimation Checkpoints Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/depth-estimation-checkpoints-2026-12-02) provides two depth checkpoints as verified parts with a restore script. Enhancement checkpoints remain in Git LFS.
 
-## Coverage across the four tasks
+## Task-aligned release assets
 
-| Task | Repository artifacts | Release checkpoints |
+| Task | Release asset | Contents |
 |:--|:--|:--|
-| Infrared image enhancement | DEAL-PAMI source/configs and two task checkpoints are in [`tasks/infrared_image_enhancement/`](tasks/infrared_image_enhancement/). | Checkpoint files are indexed in the task manifest; pretrained foundation weights and datasets are separate. |
-| Depth estimation | MonoTher-Depth source/configs are in [`tasks/depth_estimation/`](tasks/depth_estimation/). | The public Release has no depth weights; two local files are inventoried in the depth task manifest. |
-| Small-target detection | Detector source, fixed splits, paper metrics, and run records are in [`tasks/small_target_detection/`](tasks/small_target_detection/). | Detector weights are included in the Release packages listed below. |
-| Semantic segmentation | FMB Earth-Adapter source/configs and task docs are in [`tasks/semantic_segmentation/`](tasks/semantic_segmentation/). | FMB weights and available run records are included below. |
+| **Infrared image enhancement** | — | No enhancement checkpoint archive is attached to this Release. The two task checkpoints are stored in the repository through Git LFS; see [`CHECKPOINTS.md`](tasks/infrared_image_enhancement/DEAL_PAMI/CHECKPOINTS.md). |
+| **Thermal depth estimation** | [Thermal Depth Estimation Checkpoints Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/depth-estimation-checkpoints-2026-12-02): [`Depth_NG_best.pt.part00`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/depth-estimation-checkpoints-2026-12-02/Depth_NG_best.pt.part00), [`part01`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/depth-estimation-checkpoints-2026-12-02/Depth_NG_best.pt.part01), [`Depth_pure_best.pt.part00`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/depth-estimation-checkpoints-2026-12-02/Depth_pure_best.pt.part00), [`part01`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/depth-estimation-checkpoints-2026-12-02/Depth_pure_best.pt.part01). | Two original `best.pt` files split for the Release asset limit; the task support folder has the restore script, chunk manifest, and original-file hashes. |
+| **Small-target detection** | [`Ours_NUDT-SIRST_candidate_runs_public.tar`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/Ours_NUDT-SIRST_candidate_runs_public.tar) | NUDT-SIRST candidate runs and their available run records. |
+| **Small-target detection** | [`Ours_IRSTD-1K_candidate_runs_public.tar`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/Ours_IRSTD-1K_candidate_runs_public.tar) | IRSTD-1K candidate runs and their available run records. |
+| **Small-target detection** | [`Ours_IRSTDID-SKY_candidate_runs_public.tar`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/Ours_IRSTDID-SKY_candidate_runs_public.tar) | IRSTDID-SKY candidate runs and their available run records. |
+| **Small-target detection** | [`Ours_SKY_job6857_best_history_public.tar`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/Ours_SKY_job6857_best_history_public.tar) | SKY best-internal-validation checkpoint history for job 6857. |
+| **Small-target detection** | [`Ours_smalltarget_paper_named_and_variants_public.tar`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/Ours_smalltarget_paper_named_and_variants_public.tar) | Archived detector checkpoints retaining their original paper-related filenames, with recorded run evaluations. |
+| **Semantic segmentation** | [`Ours_Segmentation_iter18000_public.tar`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/Ours_Segmentation_iter18000_public.tar) | FMB segmentation checkpoint package at 18,000 iterations and its available run records. |
+| **Semantic segmentation** | [`Ours_Segmentation_robust_iter5000_public.tar`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/Ours_Segmentation_robust_iter5000_public.tar) | Robust fine-tuning checkpoint selected at iteration 5,000 and available run records. |
+| **Semantic segmentation** | [`Archived_Segmentation_iter20000_public.tar`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/Archived_Segmentation_iter20000_public.tar) | Archived FMB checkpoint at 20,000 iterations, retained under its archived filename. |
 
-## Small-target detection
+The Ours Release also contains [`ALL_WEIGHTS_MANIFEST.csv`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/ALL_WEIGHTS_MANIFEST.csv) with per-file paths, sizes, SHA-256 values, and available run metadata, plus [`PUBLIC_ASSET_SIZES.csv`](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/PUBLIC_ASSET_SIZES.csv) with archive sizes and hashes. The depth Release has its own manifest and restore instructions under [`tasks/depth_estimation/release_support/`](tasks/depth_estimation/release_support/).
 
-The packages cover NUDT-SIRST, IRSTD-1K, and IRSTDID-SKY. They include the candidate runs, completed archived runs, SKY internal-validation snapshots, and weights retained under their original paper-related filenames. The per-file manifest lists each checkpoint's dataset, run, size, SHA-256, and recorded evaluation.
+## Reading the records
 
-The final paper configuration uses 300 training epochs for these datasets. The archive also retains earlier runs at 350 epochs, short smoke runs, and partial runs; their run records identify the training setup used for each checkpoint.
-
-The SKY job 6857 package uses the upstream 402/98 train/test lists and the fixed seed-2727 split of 342 training and 60 validation images. Its highest recorded internal-validation mIoU is 72.3026 at epoch 197. The SKY baseline result and Ours internal-validation results are catalogued as distinct experiments.
-
-The package includes weights originally named for the paper's Ours method. The manifest lists their recorded evaluations alongside the original filenames; some recorded metrics differ from Table IV.
-
-## FMB semantic segmentation
-
-The segmentation packages include the archived 18,000-iteration Ours checkpoint, the robust fine-tuning checkpoint selected at iteration 5,000, and the 20,000-iteration checkpoint under its archived filename. The robust run's recorded clean/mild/moderate/severe mIoU values are 52.81/52.73/51.90/52.12. Per-file run labels and checksums appear in the manifest.
-
-## Reproducibility
-
-Each checkpoint file has a SHA-256 entry. Run configurations, fixed split IDs, source hashes, and available validation or test metrics are grouped with the corresponding archive package.
+- The Ours Release manifest is the index for its 39 checkpoint files; the depth Release uses a separate manifest for its four download parts and two reconstructed files.
+- Small-target candidate runs, completed runs, and SKY validation-history snapshots remain separate records. The SKY baseline evaluation is not an Ours checkpoint result.
+- The paper reports 300 training epochs for the three small-target datasets. Some archived detector runs use earlier configurations, including 350-epoch, smoke, and partial runs; consult each run's metadata before comparing checkpoints.
+- The Release preserves original checkpoint filenames and recorded evaluations. Some archived evaluations differ from the paper's final result tables; they are not silently relabeled.
+- For the paper's FMB results and recorded checkpoint evaluations, see [`MODEL_CHECKPOINTS.md`](MODEL_CHECKPOINTS.md).
+- Dataset images and masks are obtained separately from their providers.

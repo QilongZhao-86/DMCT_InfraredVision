@@ -1,0 +1,2 @@
+177653c3fd0229fa952b9ad3ad35b3be8b007b60d0fb95ecae42974f81ab4cb5  Depth_NG_best.pt
+534b2ea5ee549fab90d0d6c4d0766185620e761fa12769d429d128486bffa417  Depth_pure_best.pt
