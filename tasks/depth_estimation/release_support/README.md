@@ -1,10 +1,10 @@
 # Thermal depth-estimation checkpoints
 
-This release provides two MS2 thermal-depth checkpoints from the runs identified by their source directory labels: `checkpoints_ir_test_final_adapter_hlup_ng` and `checkpoints_ir_test_final_adapter_hlup_pure`. Each original checkpoint is split into two GitHub Release assets because the original file is larger than GitHub's per-asset limit.
+This prepared package covers two MS2 thermal-depth checkpoints from runs identified by their source directory labels: `checkpoints_ir_test_final_adapter_hlup_ng` and `checkpoints_ir_test_final_adapter_hlup_pure`. Each original checkpoint is intended to be split into two GitHub Release assets because the original file is larger than GitHub's per-asset limit. The public Release is not yet available.
 
 ## Download and restore
 
-Download all four `Depth_*_best.pt.part*` assets, `depth_checkpoint_parts_manifest.csv`, and `restore_depth_checkpoints.py` into the same directory. Then run:
+Once the four `Depth_*_best.pt.part*` assets are published, download all four parts, `depth_checkpoint_parts_manifest.csv`, and `restore_depth_checkpoints.py` into the same directory. Then run:
 
 ```bash
 python restore_depth_checkpoints.py --parts-dir . --output-dir ./restored

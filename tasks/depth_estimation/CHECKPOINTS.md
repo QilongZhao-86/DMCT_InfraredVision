@@ -1,6 +1,6 @@
 # Thermal depth checkpoint inventory
 
-The two checkpoints listed below are published in the [Thermal Depth Estimation Checkpoints Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/depth-estimation-checkpoints-2026-12-02). Each original file is split into two Release assets because it exceeds GitHub's per-asset limit. Download all four parts and restore them with [`release_support/restore_depth_checkpoints.py`](release_support/restore_depth_checkpoints.py); it verifies each part and the reconstructed file against SHA-256.
+The two checkpoints listed below were inventoried from local storage and their original SHA-256 values verified. The four-part Release package and restore script are prepared, but a public Release is not yet available. Each original file exceeds GitHub's per-asset limit; [`release_support/restore_depth_checkpoints.py`](release_support/restore_depth_checkpoints.py) is prepared to verify and reconstruct the original files once the parts are published.
 
 | Source run label | Restored filename | Size (bytes) | SHA-256 |
 |:--|:--|--:|:--|

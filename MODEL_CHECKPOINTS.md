@@ -1,6 +1,6 @@
 # Checkpoint inventory
 
-Checkpoint records are organized below by the same four task groups used in the repository. The [Ours Checkpoints and Run Records Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/ours-checkpoints-2026-11-12) covers detection and segmentation. Depth checkpoints are in a separate [Thermal Depth Estimation Checkpoints Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/depth-estimation-checkpoints-2026-12-02); enhancement checkpoints are tracked through Git LFS.
+Checkpoint records are organized below by the same four task groups used in the repository. The [Ours Checkpoints and Run Records Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/ours-checkpoints-2026-11-12) covers detection and segmentation. Enhancement checkpoints are tracked through Git LFS; the depth inventory and prepared restore package are listed below, but no public depth Release is available yet.
 
 ## Infrared image enhancement
 
@@ -15,14 +15,14 @@ These are repository assets rather than assets in the public Release. Dataset fi
 
 ## Thermal depth estimation
 
-Two `best.pt` files are published in the depth Release as four parts, each below GitHub's per-asset limit. Download all parts and use [`restore_depth_checkpoints.py`](tasks/depth_estimation/release_support/restore_depth_checkpoints.py) with [`depth_checkpoint_parts_manifest.csv`](tasks/depth_estimation/release_support/depth_checkpoint_parts_manifest.csv) to reconstruct and verify the original files.
+Two `best.pt` files were inventoried with the original hashes below. Their four-part Release package is prepared but has not been published. Once available, use [`restore_depth_checkpoints.py`](tasks/depth_estimation/release_support/restore_depth_checkpoints.py) with [`depth_checkpoint_parts_manifest.csv`](tasks/depth_estimation/release_support/depth_checkpoint_parts_manifest.csv) to reconstruct and verify the original files.
 
 | Run label from parent directory | File | Size (bytes) | SHA-256 |
 |:--|:--|--:|:--|
 | `checkpoints_ir_test_final_adapter_hlup_ng` | `best.pt` | 2,688,649,822 | `177653c3fd0229fa952b9ad3ad35b3be8b007b60d0fb95ecae42974f81ab4cb5` |
 | `checkpoints_ir_test_final_adapter_hlup_pure` | `best.pt` | 2,688,649,822 | `534b2ea5ee549fab90d0d6c4d0766185620e761fa12769d429d128486bffa417` |
 
-The directory labels distinguish the NG and pure runs. No run-level evaluation was available in this inventory to identify either as the final paper checkpoint. The depth Release also includes [`DEPTH_CHECKPOINT_LICENSE_NOTES.md`](tasks/depth_estimation/release_support/DEPTH_CHECKPOINT_LICENSE_NOTES.md).
+The directory labels distinguish the NG and pure runs. No run-level evaluation was available in this inventory to identify either as the final paper checkpoint. The prepared package includes [`DEPTH_CHECKPOINT_LICENSE_NOTES.md`](tasks/depth_estimation/release_support/DEPTH_CHECKPOINT_LICENSE_NOTES.md).
 
 ## Small-target detection
 
@@ -52,4 +52,4 @@ The paper's final FMB results are 52.03 mIoU at ×2 scaling, 51.13 at ×4 scalin
 
 ## Release manifest and verification
 
-The [Ours Release manifest](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/ALL_WEIGHTS_MANIFEST.csv) indexes 39 checkpoint files in eight task packages. The [depth part manifest](tasks/depth_estimation/release_support/depth_checkpoint_parts_manifest.csv) records the four Release-part hashes and the two reconstructed-file hashes. Archive links and details are in [`CHECKPOINT_RELEASE_NOTES.md`](CHECKPOINT_RELEASE_NOTES.md); the repository-level [`CHECKPOINT_SHA256SUMS.txt`](CHECKPOINT_SHA256SUMS.txt) contains standalone checkpoint checksums.
+The [Ours Release manifest](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/download/ours-checkpoints-2026-11-12/ALL_WEIGHTS_MANIFEST.csv) indexes 39 checkpoint files in eight task packages. The [depth part manifest](tasks/depth_estimation/release_support/depth_checkpoint_parts_manifest.csv) records intended part hashes and the two original-file hashes. Archive links and details are in [`CHECKPOINT_RELEASE_NOTES.md`](CHECKPOINT_RELEASE_NOTES.md); the repository-level [`CHECKPOINT_SHA256SUMS.txt`](CHECKPOINT_SHA256SUMS.txt) contains standalone checkpoint checksums.

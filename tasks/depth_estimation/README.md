@@ -4,7 +4,7 @@ This folder contains the MonoTher-Depth thermal-depth implementation used for th
 
 ## Checkpoints
 
-Two `best.pt` files from the NG and pure runs are available in the [Thermal Depth Estimation Checkpoints Release](https://github.com/QilongZhao-86/DMCT_InfraredVision/releases/tag/depth-estimation-checkpoints-2026-12-02). Each file is distributed as two parts to meet the GitHub per-asset size limit. Download all four parts and use [`release_support/restore_depth_checkpoints.py`](release_support/restore_depth_checkpoints.py); the script verifies part and reconstructed-file SHA-256 values. See [`CHECKPOINTS.md`](CHECKPOINTS.md) and [`release_support/README.md`](release_support/README.md) for inventory and instructions.
+Two `best.pt` files from the NG and pure runs are inventoried in [`CHECKPOINTS.md`](CHECKPOINTS.md). Their four-part Release package and verified restore script are prepared in [`release_support/`](release_support/), but the public Release is not yet available.
 
 The run-directory labels distinguish the NG and pure checkpoints. No run-level evaluation is available here to identify either as the final paper-selected checkpoint.
 
